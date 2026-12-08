@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acelitas1</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow: hidden;
+      background: #ffc8dd;
+      font-family: Montserrat, Arial, sans-serif;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 80px 20px 40px;
+      color: #590d22;
+      font-size: clamp(22px, 7vw, 32px);
+    }
+
+    button {
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #sim {
+      padding: 14px 26px;
+      border: 3px ridge #ff4d6d;
+      background: #ff4d6d;
+      color: white;
+      font-size: 16px;
+    }
+
+    #nao {
+      position: fixed;
+      left: 260px;
+      top: 350px;
+      z-index: 10;
+      padding: 12px 20px;
+      border: 3px ridge #ffb3c1;
+      background: #ffb3c1;
+      color: #590d22;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Quer namorar comigo?</h1>
+  <button id="sim">Sim ❤️</button>
+  <button id="nao">Não</button>
+
+  <script>
+    const nao = document.getElementById("nao");
+
+    document.getElementById("sim").addEventListener("click", () => {
+      alert("Eu te amo, meu amor! Lanchinho mais tarde? ❤️");
+    });
+
+    function fugir() {
+      const margem = 10;
+      const larguraMaxima = window.innerWidth - nao.offsetWidth - margem;
+      const alturaMaxima = window.innerHeight - nao.offsetHeight - margem;
+
+      nao.style.left = Math.max(margem, Math.random() * larguraMaxima) + "px";
+      nao.style.top = Math.max(margem, Math.random() * alturaMaxima) + "px";
+    }
+
+    nao.addEventListener("mouseenter", fugir);
+    nao.addEventListener("touchstart", (evento) => {
+      evento.preventDefault();
+      fugir();
+    });
+
+    nao.addEventListener("click", () => {
+      nao.remove();
+      alert("Não vale fugir da pergunta! ❤️");
+    });
+  </script>
+</body>
+</html>
